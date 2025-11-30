@@ -1,0 +1,219 @@
+{
+	"info": {
+		"_postman_id": "40081897-5c30-4faa-b286-927c510001ff",
+		"name": "API Test Automationexercise.com",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50446854"
+	},
+	"item": [
+		{
+			"name": "All Product List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/productsList",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Post To All Product List",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "",
+							"value": "",
+							"type": "text",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/productsList",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"productsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "All Brands List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://automationexercise.com/api/brandsList",
+					"protocol": "https",
+					"host": [
+						"automationexercise",
+						"com"
+					],
+					"path": [
+						"api",
+						"brandsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT To All Brands List",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "https://automationexercise.com/api/brandsList",
+					"protocol": "https",
+					"host": [
+						"automationexercise",
+						"com"
+					],
+					"path": [
+						"api",
+						"brandsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST To Search Product",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"HTTP status is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"API\" responseCode is 200\", () => {\r",
+							"    const data = pm.response.json();\r",
+							"pm.expect(data.responseCode).to.eql(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"All product names contain the search term\", () => {\r",
+							"    const data = pm.response.json();\r",
+							"\r",
+							"    const term =\r",
+							"    pm.request.body.urlencoded\r",
+							"    .find(p => p.key === \"search_product\")\r",
+							"    .value\r",
+							"    .toLowerCase();\r",
+							"\r",
+							"    data.products,forEach(p => {\r",
+							"        pm.expect(p.name.toLowerCase()).to.include(term);\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "search_product",
+							"value": "top",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/searchProduct",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"searchProduct"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search Product Without search_product parametar",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"HTTP status is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"    });\r",
+							"\r",
+							"    pm.test(\"API responseCode is 400 when search_product is missing\", () => {\r",
+							"        const data = pm.response.json();\r",
+							"\r",
+							"        pm.expect(data.responseCode).to.eql(400);\r",
+							"    });\r",
+							"\r",
+							"    pm.test(\"Error message mentions missing parametar\", () => {\r",
+							"        const data = pm.response.json();\r",
+							"        pm.expect(data.message.toLowerCase()).to.include(\"missing\");\r",
+							"    });"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "https://automationexercise.com/api/searchProduct",
+					"protocol": "https",
+					"host": [
+						"automationexercise",
+						"com"
+					],
+					"path": [
+						"api",
+						"searchProduct"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
